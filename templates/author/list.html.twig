@@ -1,0 +1,20 @@
+<h1>Liste des auteurs</h1>
+
+{% if authors is defined and authors|length > 0 %}
+    <ul>
+        {% set total_books = 0 %}
+        {% for author in authors %}
+            <li>
+                {{ author.username | upper }}
+                <a href="{{ path('app_author_details', {'id': author.id}) }}">Details</a>
+            </li>
+            {% set total_books = total_books + author.nb_books %}
+        {% endfor %}
+    </ul>
+
+    <p>Nombre total d’auteurs : {{ authors|length }}</p>
+    <p>Nombre total de livres : {{ total_books }}</p>
+
+{% else %}
+    <p>Aucun auteur trouvé.</p>
+{% endif %}

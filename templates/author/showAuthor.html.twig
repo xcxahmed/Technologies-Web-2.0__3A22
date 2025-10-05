@@ -1,9 +1,6 @@
-{# templates/author/showAuthor.html.twig #}
+<h1>Détails de l'auteur</h1>
 
-<h1>{{ author.username | upper }}</h1>
-
-<img src="{{ author.picture }}" alt="{{ author.username }}" width="150"> <br>
-Email: {{ author.email }} <br>
-Nombre de livres: {{ author.nb_books }} <br>
+<p><strong>Nom :</strong> {{ author.username }}</p>
+<p><strong>Email :</strong> {{ author.email }}</p>
 
 <a href="{{ path('app_authors_list') }}">Retour à la liste</a>

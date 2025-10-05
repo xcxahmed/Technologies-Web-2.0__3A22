@@ -1,0 +1,10 @@
+<h1 style="text-align:center;">Edit Author</h1>
+
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Save Changes</button>
+{{ form_end(form) }}
+
+<div style="text-align:center; margin-top: 10px;">
+    <a href="{{ path('app_authors_list') }}">⬅️ Back to list</a>
+</div>

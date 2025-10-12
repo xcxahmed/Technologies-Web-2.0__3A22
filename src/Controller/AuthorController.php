@@ -1,10 +1,12 @@
 <?php
 
 namespace App\Controller;
+use App\Repository\AuthorRepository; // ✅ correct import
 
 use App\Entity\Author;
 use App\Form\AuthorType;
 use Doctrine\ORM\EntityManagerInterface;
+
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -12,7 +14,7 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class AuthorController extends AbstractController
 {
-    #[Route('/authors', name: 'app_authors_list')]
+   /* #[Route('/authors', name: 'app_authors_list')]
     public function listAuthors(EntityManagerInterface $em): Response
     {
         $authors = $em->getRepository(Author::class)->findAll();
@@ -20,7 +22,16 @@ final class AuthorController extends AbstractController
         return $this->render('author/list.html.twig', [
             'authors' => $authors,
         ]);
-    }
+    }*/
+               #[Route('/getall', name: 'app_get')]
+public function getAllAuthor(AuthorRepository $authRepo): Response
+{
+    $authors = $authRepo->findAll();
+
+    return $this->render('author/list.html.twig', [
+        'authors' => $authors,
+    ]);
+}
 
     #[Route('/author/{id}', name: 'app_author_details', requirements: ['id' => '\d+'])]
     public function authorDetails(int $id, EntityManagerInterface $em): Response
@@ -48,6 +59,11 @@ final class AuthorController extends AbstractController
 
         return new Response('Auteur ajouté avec succès ! ID : ' . $author->getId());
     }
+    //////////
+
+
+
+    /////////////
 
     #[Route('/author/add', name: 'app_author_add')]
     public function addAuthor(Request $request, EntityManagerInterface $em): Response
@@ -96,4 +112,8 @@ final class AuthorController extends AbstractController
         $em->flush();
         return $this->redirectToRoute('app_authors_list');
     }
+
+
+
+
 }

@@ -25,6 +25,7 @@ class Book
     #[ORM\ManyToOne(inversedBy: 'books')]
     private ?Author $author = null;
 
+
     public function getId(): ?int
     {
         return $this->id;
@@ -77,4 +78,6 @@ class Book
 
         return $this;
     }
+
+   
 }

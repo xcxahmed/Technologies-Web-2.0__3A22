@@ -1,0 +1,29 @@
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>Edit</th>
+            <th>Delete</th>
+            <th>Title</th>
+            <th>Author Username</th>
+            <th>Publication Date</th>
+            <th>Published</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+            <tr>
+                <td><a href="{{ path('book_edit', {'id': book.id}) }}">Edit</a></td>
+                <td>
+                    <a href="{{ path('book_delete', {'id': book.id}) }}" 
+                       onclick="return confirm('Are you sure you want to delete this book?');">
+                       Delete
+                    </a>
+                </td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author.username }}</td>
+                <td>{{ book.publicationDate ? book.publicationDate|date('Y-m-d') : 'N/A' }}</td>
+                <td>{{ book.published ? 'Yes' : 'No' }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
